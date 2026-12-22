@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMart - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EduMart Admin</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
+    </header>
+
+    <section class="admin-container">
+
+        <h1>Admin Dashboard</h1>
+        <p>Manage your EduMart orders and sales.</p>
+
+        <div class="admin-stats">
+
+            <div class="admin-card">
+                <h3>Total Orders</h3>
+                <h2 id="total-orders">0</h2>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Sales</h3>
+                <h2>₹<span id="total-sales">0</span></h2>
+            </div>
+
+        </div>
+
+        <h2>All Customer Orders</h2>
+
+        <div id="admin-orders"></div>
+        <section class="product-management">
+<div class="admin-stats">
+
+    <div class="admin-card">
+        <h3>Total Products</h3>
+        <p id="total-products">0</p>
+    </div>
+
+    <div class="admin-card">
+        <h3>Total Stock</h3>
+        <p id="total-stock">0</p>
+    </div>
+
+    <div class="admin-card">
+        <h3>Out of Stock</h3>
+        <p id="out-of-stock">0</p>
+    </div>
+
+    <div class="admin-card">
+        <h3>Low Stock</h3>
+        <p id="low-stock">0</p>
+    </div>
+
+</div>
+    <h2>Product Management</h2>
+    <div class="stock-alert-section">
+    <h3>⚠️ Inventory Alerts</h3>
+    <div id="inventory-alerts">
+        <p>Loading inventory alerts...</p>
+    </div>
+</div>
+    <h3>Category Management</h3>
+
+<form id="add-category-form">
+    <input
+        type="text"
+        id="category-name"
+        placeholder="Enter New Category"
+        required
+    >
+
+    <button type="submit">Add Category</button>
+</form>
+
+<div id="admin-category-list"></div>
+
+    <h3>Add New Product</h3>
+
+    <form id="add-product-form">
+
+        <input type="text" id="product-name"
+            placeholder="Product Name" required>
+
+        <input type="number" id="product-price"
+            placeholder="Product Price" required>
+
+        <input type="number" id="product-old-price"
+            placeholder="Old Price" required>
+            <select id="product-category" required>
+    <option value="">Select Category</option>
+</select>
+<input
+    type="number"
+    id="product-stock"
+    placeholder="Enter Stock Quantity"
+    min="0"
+    required
+>
+        <input type="text" id="product-image"
+            placeholder="Product Image URL" required>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <h3>Available Products</h3>
+    <select id="admin-category-filter" onchange="filterAdminProducts()">
+    <option value="All">All Categories</option>
+</select>
+
+    <div id="admin-product-list"></div>
+
+</section>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

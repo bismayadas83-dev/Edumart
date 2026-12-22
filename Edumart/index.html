@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMart - Student Shopping Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>EduMart</h1>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#products">Shop</a>
+            <a href="#categories">Categories</a>
+            <a href="#contact">Contact</a>
+            <a href="wishlist.html">❤️ Wishlist</a>
+        </nav>
+      <div class="account-links" id="account-links">
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+    <a href="account.html">My Account</a>
+</div>
+<div class="search-container">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products..."
+    >
+    <button type="button" onclick="clearSearch()">✕</button>
+</div>
+<button onclick="window.location.href='cart.html'">
+    🛒 Cart (<span id="cart-count">0</span>)
+</button>
+</header>
+
+    <section class="hero">
+        <h2>Everything You Need to Learn Better!</h2>
+        <p>Books, stationery and educational essentials at one place.</p>
+        <a href="#products" class="shop-btn">Shop Now</a>
+    </section>
+
+    <section id="categories">
+        <h2>Shop By Categories</h2>
+        <div class="categories">
+            <div onclick="showAllProducts()">🛍️ All Products</div>
+    <div onclick="filterCategory('Books')">📚 Books</div>
+    <div onclick="filterCategory('Stationery')">✏️ Stationery</div>
+    <div onclick="filterCategory('Bags')">🎒 Bags</div>
+    <div onclick="filterCategory('Geometry')">📐 Geometry</div>
+    <div onclick="filterCategory('Electronics')">💻 Electronics</div>
+</div>
+    </section>
+
+    <section id="products">
+    <h2>Featured Products</h2>
+    <p>Discover our best products for students</p>
+<div class="sorting-box">
+    <label for="sortProducts">Sort By:</label>
+    <select id="sortProducts" onchange="sortProducts()">
+        <option value="">Default</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+        <option value="a-z">Name: A to Z</option>
+        <option value="z-a">Name: Z to A</option>
+    </select>
+</div><div id="product-list" class="product-grid"></div>
+<section class="recently-viewed-section">
+    <h2>Recently Viewed Products</h2>
+    <div id="recently-viewed-list" class="product-grid"></div>
+</section>
+    
+</section>
+
+   ?variant="standard" title="EduMart Contact Section" id="62841"}
+<footer id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Have questions? We're here to help!</p>
+
+    <div class="contact-info">
+
+        <p>📧 Email:
+            <a href="mailto:edumart26@gmail.com">
+                edumart26@gmail.com
+            </a>
+        </p>
+
+        <p>📞 Phone:
+            <a href="tel:9075442106">
+                9075442106
+            </a>
+        </p>
+
+        <p>📍 Location: Bhubaneswar, Odisha, 751024</p>
+
+    </div>
+
+    <h3>Send Us a Message</h3>
+
+    <form id="contact-form">
+
+        <input type="text" id="contact-name"
+            placeholder="Your Name" required>
+
+        <input type="email" id="contact-email"
+            placeholder="Your Email" required>
+
+        <textarea id="contact-message"
+            placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    <hr>
+
+    <h3>EduMart</h3>
+    <p>Everything a student needs, all in one place.</p>
+
+    <p>© 2026 EduMart. All Rights Reserved.</p>
+
+</footer>
+<script src="script.js"></script>
+
+</body>
+</html>

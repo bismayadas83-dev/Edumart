@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMart - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>EduMart</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">My Cart</a>
+        </nav>
+    </header>
+
+    <section class="cart-container">
+        <h1>Checkout 🛒</h1>
+
+        <h2>Order Summary</h2>
+        <div id="checkout-items"></div>
+
+        <h2>Total: ₹<span id="checkout-total">0</span></h2>
+        <div class="coupon-section">
+    <h3>🎟️ Apply Coupon</h3>
+
+    <input
+        type="text"
+        id="coupon-code"
+        placeholder="Enter coupon code"
+    >
+
+    <button type="button" onclick="applyCoupon()">
+        Apply Coupon
+    </button>
+
+    <p id="coupon-message"></p>
+</div>
+
+        <hr>
+
+        <h2>Delivery Details</h2>
+        <h2>Payment Method</h2>
+
+<div class="payment-options">
+
+    <label>
+        <input type="radio" name="payment" value="Cash on Delivery" required>
+        💵 Cash on Delivery
+    </label>
+
+    <label>
+        <input type="radio" name="payment" value="UPI">
+        📱 UPI Payment (Demo)
+    </label>
+
+    <label>
+        <input type="radio" name="payment" value="Card">
+        💳 Debit / Credit Card (Demo)
+    </label>
+
+</div>
+
+        <form id="checkout-form">
+            <label>Full Name</label>
+            <input type="text" id="customer-name" placeholder="Enter your name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customer-phone" placeholder="Enter phone number" pattern="[0-9]{10}" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customer-address" placeholder="Enter your full address" required></textarea>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
