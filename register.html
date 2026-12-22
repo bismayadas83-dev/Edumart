@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMart - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <h1 class="login-logo">EduMart<span>.</span></h1>
+        <h2>Create Account</h2>
+        <p>Join EduMart today!</p>
+
+        <form id="register-form">
+
+            <input type="text" id="register-name"
+                placeholder="Enter your Full Name" required>
+
+            <input type="email" id="register-email"
+                placeholder="Enter your Email" required>
+
+            <div class="password-field">
+    <input type="password" id="register-password"
+        placeholder="Create Password" required>
+
+    <button type="button" onclick="togglePassword('register-password')">👁️</button>
+</div>
+            <div class="password-field">
+    <input type="password" id="confirm-password"
+        placeholder="Confirm Password" required>
+
+    <button type="button" onclick="togglePassword('confirm-password')">👁️</button>
+</div>
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>Already have an account?
+            <a href="login.html">Login Here</a>
+        </p>
+
+        <a href="index.html">← Back to Home</a>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

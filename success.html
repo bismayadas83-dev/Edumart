@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMart - Order Successful</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="success-container">
+        <div class="success-icon">✓</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>Thank you, <span id="success-name"></span>!</p>
+
+        <h2>Your order has been confirmed.</h2>
+        <p>Order ID: <strong id="success-order-id"></strong></p>
+        <p>Order Date: <strong id="success-order-date"></strong></p>
+        <p>Payment Method: <strong id="success-payment"></strong></p>
+        <h3>Order Summary</h3>
+
+<div id="success-order-items"></div>
+
+<h3>Total Amount: ₹<span id="success-order-total"></span></h3>
+
+        <button onclick="window.location.href='index.html'">
+            Continue Shopping
+        </button>
+        <button onclick="window.print()">
+    🧾 Print Invoice
+</button>
+    </section>
+
+<script>
+    document.getElementById("success-name").textContent =
+        localStorage.getItem("customerName") || "Customer";
+
+    document.getElementById("success-order-id").textContent =
+        localStorage.getItem("orderId") || "Not available";
+        document.getElementById("success-order-date").textContent =
+    localStorage.getItem("orderDate") || "Not available";
+    // Display Purchased Products
+
+const orderedProducts = JSON.parse(
+    localStorage.getItem("orderedProducts") || "[]"
+);
+
+const orderItems = document.getElementById("success-order-items");
+
+orderedProducts.forEach(item => {
+    orderItems.innerHTML += `
+        <p>${item.name} × ${item.quantity} — ₹${item.price * item.quantity}</p>
+    `;
+});
+
+// Display Price Breakdown
+
+const originalTotal = Number(
+    localStorage.getItem("edumartOriginalTotal") || 0
+);
+
+const discount = Number(
+    localStorage.getItem("edumartDiscount") || 0
+);
+
+const finalTotal = Number(
+    localStorage.getItem("orderTotal") || 0
+);
+
+const orderTotalElement = document.getElementById("success-order-total");
+
+orderTotalElement.parentElement.innerHTML = `
+    <p>Subtotal: ₹${originalTotal.toFixed(2)}</p>
+    <p>Coupon Discount: -₹${discount.toFixed(2)}</p>
+    <h3>Total Amount: ₹${finalTotal.toFixed(2)}</h3>
+`;
+    document.getElementById("success-payment").textContent =
+    localStorage.getItem("paymentMethod") || "Not available";
+</script>
+
+</body>
+</html>

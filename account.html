@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMart - My Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EduMart</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="orders.html">My Orders</a>
+        </nav>
+    </header>
+
+    <section class="account-container">
+
+        <h2>My Account</h2>
+
+        <div class="account-card">
+
+            <div class="account-icon">👤</div>
+
+            <h3>Customer Profile</h3>
+
+           <p><strong>Name:</strong> <span id="account-name"></span></p>
+
+<p><strong>Email:</strong> <span id="account-email"></span></p>
+
+<h3>Edit Profile</h3>
+
+<form id="edit-profile-form">
+
+    <input type="text" id="edit-name"
+        placeholder="Enter New Name" required>
+
+    <input type="email" id="edit-email"
+        placeholder="Enter New Email" required>
+
+    <button type="submit">Save Profile</button>
+
+</form>
+
+            <a href="orders.html" class="account-order-btn">
+                View My Orders
+            </a>
+<h3>Change Password</h3>
+
+<form id="change-password-form">
+
+    <input type="password" id="current-password"
+        placeholder="Current Password" required>
+
+    <input type="password" id="new-password"
+        placeholder="New Password" required>
+
+    <input type="password" id="confirm-new-password"
+        placeholder="Confirm New Password" required>
+
+    <button type="submit">Update Password</button>
+
+</form>
+            <button onclick="logoutUser()" class="account-logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
